@@ -66,3 +66,19 @@ class Player(CircleShape):
 
         if keys[pygame.K_SPACE]:
             self.shoot()
+
+        # Put player in the boundary
+
+        self.position += self.velocity * dt
+
+        if self.position.x - self.radius < 0:
+            self.position.x = self.radius
+
+        if self.position.x + self.radius > SCREEN_WIDTH:
+            self.position.x = SCREEN_WIDTH - self.radius
+
+        if self.position.y - self.radius < 0:
+            self.position.y = self.radius
+
+        if self.position.y + self.radius > SCREEN_HEIGHT:
+            self.position.y = SCREEN_HEIGHT - self.radius
