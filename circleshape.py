@@ -1,5 +1,7 @@
 import pygame
 
+from constants import *
+
 
 # Base class for game objects
 class CircleShape(pygame.sprite.Sprite):
@@ -24,12 +26,22 @@ class CircleShape(pygame.sprite.Sprite):
         # must override
         pass
 
+    def warp_position(self):
+        if self.position.x < -self.radius:
+            self.position.x = SCREEN_WIDTH + self.radius
+
+        if self.position.x > SCREEN_WIDTH + self.radius:
+            self.position.x = -self.radius
+
+        if self.position.y < -self.radius:
+            self.position.y = SCREEN_HEIGHT + self.radius
+
+        if self.position.y > SCREEN_HEIGHT + self.radius:
+            self.position.y = -self.radius
+    
     def collides_with(self, other):
         distance = self.position.distance_to(other.position)
         if distance <= self.radius + other.radius:
             return True
         else:
             return False
-            
-
-    
