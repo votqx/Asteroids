@@ -43,19 +43,34 @@ def main():
 
     # Game Loop
     while True:
+
         log_state()
 
         dt = 0.0        
 
         for event in pygame.event.get():
+
             if event.type == pygame.QUIT:
                 return
 
             if event.type == pygame.KEYDOWN:
+
+                # Start Menu
                 if game_state == MENU:
                     if event.key == pygame.K_RETURN:
                         game_state = PLAYING
 
+                # Playing 
+                elif game_state == PLAYING:
+                    if event.key == pygame.K_ESCAPE:
+                        game_state = PAUSED
+
+                # Paused
+                elif game_state == PAUSED:
+                    if event.key == pygame.K_ESCAPE:
+                        game_state = PLAYING
+
+                # Game Over
                 elif game_state == GAME_OVER:
                     if event.key == pygame.K_ESCAPE:
                         return  
@@ -122,14 +137,37 @@ def main():
                         score += asteroid.split()
                         highest_score = max(highest_score, score)
                         shot.kill()
+                        break
 
             for drawable_object in drawable:
                         drawable_object.draw(screen)
 
             score_text = font.render(f"Score: {score}", True, "white")
             highest_score_text = font.render(f"Highest Score: {highest_score}", True,"white")
+            pause_text = font.render(f"ESC: Pause",True,"white")
             screen.blit(score_text, (10,10))
             screen.blit(highest_score_text,(10,50))
+            screen.blit(pause_text,(constants.SCREEN_WIDTH - pause_text.get_width() - 10, 10))
+
+        # Paused Menu
+        elif game_state == PAUSED:
+
+            for drawable_object in drawable:
+                drawable_object.draw(screen)
+
+            overlay = pygame.Surface((constants.SCREEN_WIDTH, constants.SCREEN_HEIGHT))
+            overlay.set_alpha(50)
+            overlay.fill("black")
+            screen.blit(overlay, (0,0))
+
+            pause_title = title_font.render("PAUSED", True, "white")
+            resume_text = font.render("ESC:    Resume", True, "white")
+            quit_text = font.render("ENTER:    Quit to Menu", True, "white")
+
+            screen.blit(pause_title,(constants.SCREEN_WIDTH // 2 - pause_title.get_width() // 2,200))
+            screen.blit(resume_text,(constants.SCREEN_WIDTH // 2 - pause_title.get_width() // 2,300))
+            screen.blit(quit_text,(constants.SCREEN_WIDTH // 2 - pause_title.get_width() // 2,400))
+
 
         # Game Over Menu
 
